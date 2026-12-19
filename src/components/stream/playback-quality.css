@@ -1,0 +1,7 @@
+.playback-quality { display: grid; gap: 6px; max-width: 100%; color: inherit; }
+.playback-quality label { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.875rem; }
+.playback-quality select { color: #f4f4fa; background: #191923; border: 1px solid #626274; border-radius: 8px; padding: 9px 12px; font: inherit; max-width: 100%; }
+.playback-quality select:focus-visible { outline: 2px solid #ff9666; outline-offset: 3px; }
+.playback-quality select:disabled { opacity: 0.65; }
+.playback-quality small { max-width: 380px; color: #b7b7ca; font-size: 0.75rem; line-height: 1.5; }
+.presenter-program-monitor > .playback-quality { margin-top: 12px; }

@@ -22,6 +22,7 @@ import {
 import type { StreamAudienceType, StreamRole } from "../types";
 import { STREAM_ROOM_OPTIONS } from "../../../lib/stream/media-quality";
 import { chooseLocalRecordingFile, createLocalDeviceRecorder, prepareLocalRecordingAudioContext, type LocalRecordingFileHandle } from "../../../lib/stream/local-recording";
+import PlaybackQuality from "../PlaybackQuality";
 import "./live-room.css";
 
 type LiveRoomProps = {
@@ -1941,6 +1942,7 @@ export default function LiveRoom({
       ) : (
         <div className="live-room-controls live-room-viewer-controls">
           <span className="live-room-listen-note">You’re watching as {participantName}</span>
+          <PlaybackQuality room={room} track={remoteOnAirTrack} />
           {!connected && error ? (
             <button className="live-room-control live-room-return" type="button" onClick={onLeave}>
               Return to join options

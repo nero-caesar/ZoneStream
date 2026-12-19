@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ConnectionState, Room, RoomEvent, Track, type RemoteTrack } from "livekit-client";
 import Image from "next/image";
+import PlaybackQuality from "../PlaybackQuality";
 
 type MonitorSource = { mode: string; flierKey: string; flierFileName: string };
 
@@ -11,6 +12,7 @@ export default function ProgramMonitor({ active, roomName, inviteToken }: { acti
   const [videoTrack, setVideoTrack] = useState<RemoteTrack | null>(null);
   const [audioTracks, setAudioTracks] = useState<RemoteTrack[]>([]);
   const [error, setError] = useState("");
+  const [playbackRoom, setPlaybackRoom] = useState<Room | null>(null);
   const [audioNeedsGesture, setAudioNeedsGesture] = useState(false);
   const [source, setSource] = useState<MonitorSource>({ mode: "auto", flierKey: "", flierFileName: "" });
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -57,6 +59,7 @@ export default function ProgramMonitor({ active, roomName, inviteToken }: { acti
         const monitorRoom = new Room({ adaptiveStream: true, dynacast: true });
         activeRoom = monitorRoom;
         roomRef.current = monitorRoom;
+        if (mounted) setPlaybackRoom(monitorRoom);
         monitorRoom.on(RoomEvent.ConnectionStateChanged, (nextState) => {
           if (mounted) setState(nextState);
         });
@@ -174,6 +177,7 @@ export default function ProgramMonitor({ active, roomName, inviteToken }: { acti
         {showFlier && flierUrl ? <Image src={flierUrl} alt={source.flierFileName || "Service flier on air"} width={1280} height={720} unoptimized /> : showFlier ? <div className="presenter-monitor-placeholder">Loading the service flier</div> : videoTrack ? <video ref={videoRef} autoPlay playsInline /> : <div className="presenter-monitor-placeholder">{connected ? "Waiting for Studio to put a feed on air" : "Connecting to the program monitor"}</div>}
         <div ref={audioContainerRef} className="presenter-monitor-audio" aria-hidden="true" />
       </div>
+      <PlaybackQuality room={playbackRoom} track={showFlier ? null : videoTrack} />
       {active && audioNeedsGesture ? <button className="presenter-monitor-audio-button" type="button" onClick={() => void enableAudio()}>Enable monitor audio</button> : null}
       {error ? <p className="presenter-error" role="status">{error}</p> : null}
     </section>
